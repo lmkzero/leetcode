@@ -99,3 +99,34 @@ func canFinish(numCourses int, prerequisites [][]int) bool {
 }
 
 // @lc code=end
+
+// 拓扑排序
+// 对于每个入度为 0 的节点，我们将其出度的节点的入度减 1，直到所有节点都被遍历到。
+// 如果所有节点都被遍历到，说明图中不存在环，那么我们就可以完成所有课程的学习；否则，我们就无法完成所有课程的学习。
+func canFinishNew(numCourses int, prerequisites [][]int) bool {
+	g := make([][]int, numCourses)
+	indeg := make([]int, numCourses)
+	for _, p := range prerequisites {
+		a, b := p[0], p[1]
+		g[b] = append(g[b], a)
+		indeg[a]++
+	}
+	q := []int{}
+	for i, x := range indeg {
+		if x == 0 {
+			q = append(q, i)
+		}
+	}
+	for len(q) > 0 {
+		i := q[0]
+		q = q[1:]
+		numCourses--
+		for _, j := range g[i] {
+			indeg[j]--
+			if indeg[j] == 0 {
+				q = append(q, j)
+			}
+		}
+	}
+	return numCourses == 0
+}
