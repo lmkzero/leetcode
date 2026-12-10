@@ -15,7 +15,7 @@ func decodeString(s string) string {
 		if c == '[' {
 			intQ = append(intQ, num)
 			stringQ = append(stringQ, res)
-			num = 0
+			num = 0 // 可能出现嵌套情况，比如2[a2[bc]]
 			res = ""
 			continue
 		}
