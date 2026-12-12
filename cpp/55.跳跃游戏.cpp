@@ -16,14 +16,12 @@ class Solution {
         int length = nums.size();
         int rightMost = 0;
         for (int i = 0; i < length; i++) {
-            if (i <= rightMost) {
-                rightMost = max(rightMost, nums[i] + i);
-                if (rightMost >= length - 1) {
-                    return true;
-                }
+            if (rightMost < i) {
+                return false;
             }
+            rightMost = max(rightMost, i + nums[i]);
         }
-        return false;
+        return true;
     }
 };
 // @lc code=end
