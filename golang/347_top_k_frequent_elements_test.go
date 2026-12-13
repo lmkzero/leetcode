@@ -34,7 +34,7 @@ func Test_topKFrequent(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := topKFrequent(tt.nums, tt.k)
-			if !isIntSliceEqual(got, tt.want) {
+			if !isSliceEqualWithoutOrder(got, tt.want) {
 				t.Errorf("topKFrequent() = %v, want %v", got, tt.want)
 			}
 		})

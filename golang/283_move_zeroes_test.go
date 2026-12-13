@@ -31,7 +31,7 @@ func Test_moveZeroes(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			moveZeroes(tt.args.nums)
-			if !isIntSliceEqual(tt.args.nums, tt.want) {
+			if !isSliceEqualWithoutOrder(tt.args.nums, tt.want) {
 				t.Errorf("moveZeroes() = %v, want %v", tt.args.nums, tt.want)
 			}
 		})

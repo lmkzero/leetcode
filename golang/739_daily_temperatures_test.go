@@ -28,7 +28,7 @@ func Test_dailyTemperatures(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := dailyTemperatures(tt.temperatures)
-			if !isIntSliceEqual(got, tt.want) {
+			if !isSliceEqualWithoutOrder(got, tt.want) {
 				t.Errorf("dailyTemperatures() = %v, want %v", got, tt.want)
 			}
 		})

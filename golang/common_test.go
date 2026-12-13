@@ -1,7 +1,9 @@
 package main
 
 import (
+	"cmp"
 	"math"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -60,30 +62,15 @@ func makeBinaryTree(vals []interface{}) []*TreeNode {
 	return tree
 }
 
-func isIntSliceEqual(nums1, nums2 []int) bool {
-	if len(nums1) != len(nums2) {
+func isSliceEqualWithoutOrder[T cmp.Ordered](slice1, slice2 []T) bool {
+	if len(slice1) != len(slice2) {
 		return false
 	}
-	sort.Ints(nums1)
-	sort.Ints(nums2)
-	for i := 0; i < len(nums1); i++ {
-		if nums1[i] != nums2[i] {
-			return false
-		}
-	}
-	return true
-}
-
-func isIntMatrixEqual(matrix1, matrix2 [][]int) bool {
-	if len(matrix1) != len(matrix2) {
-		return false
-	}
-	for i, m1 := range matrix1 {
-		if !isIntSliceEqual(m1, matrix2[i]) {
-			return false
-		}
-	}
-	return true
+	sorted1 := slices.Clone(slice1)
+	sorted2 := slices.Clone(slice2)
+	slices.Sort(sorted1)
+	slices.Sort(sorted2)
+	return slices.Equal(sorted1, sorted2)
 }
 
 // matrix1, matrix2中的slice不重复

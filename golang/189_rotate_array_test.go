@@ -34,7 +34,7 @@ func Test_rotate(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			rotate(tt.args.nums, tt.args.k)
-			if !isIntSliceEqual(tt.args.nums, tt.want) {
+			if !isSliceEqualWithoutOrder(tt.args.nums, tt.want) {
 				t.Errorf("rotate() = %v, want %v", tt.args.nums, tt.want)
 			}
 		})

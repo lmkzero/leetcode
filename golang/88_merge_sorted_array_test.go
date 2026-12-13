@@ -48,7 +48,7 @@ func Test_mergeSortedArray(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			mergeSortedArray(tt.args.nums1, tt.args.m, tt.args.nums2, tt.args.n)
-			if !isIntSliceEqual(tt.args.nums1, tt.want) {
+			if !isSliceEqualWithoutOrder(tt.args.nums1, tt.want) {
 				t.Errorf("mergeSortedArray() = %v, want %v", tt.args.nums1, tt.want)
 			}
 		})
