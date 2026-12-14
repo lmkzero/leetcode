@@ -23,7 +23,7 @@ func Test_permute(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := permute(tt.args.nums); !isIntMatrixEqualWithoutOrder(got, tt.want) {
+			if got := permute(tt.args.nums); !isMatrixEqualWithoutOrder(got, tt.want) {
 				t.Errorf("permute() = %v, want %v", got, tt.want)
 			}
 		})

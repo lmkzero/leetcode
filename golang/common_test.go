@@ -4,9 +4,6 @@ import (
 	"cmp"
 	"math"
 	"slices"
-	"sort"
-	"strconv"
-	"strings"
 	"testing"
 )
 
@@ -73,80 +70,59 @@ func isSliceEqualWithoutOrder[T cmp.Ordered](slice1, slice2 []T) bool {
 	return slices.Equal(sorted1, sorted2)
 }
 
-// matrix1, matrix2中的slice不重复
-func isIntMatrixEqualWithoutOrder(matrix1, matrix2 [][]int) bool {
+func isMatrixEqual[T cmp.Ordered](matrix1, matrix2 [][]T) bool {
 	if len(matrix1) != len(matrix2) {
 		return false
 	}
-	m1, m2 := make(map[string]struct{}, len(matrix1)), make(map[string]struct{}, len(matrix2))
-	for i := 0; i < len(matrix1); i++ {
-		m1[intSliceToString(matrix1[i])] = struct{}{}
-		m2[intSliceToString(matrix2[i])] = struct{}{}
-	}
-	for k := range m1 {
-		if _, ok := m2[k]; !ok {
+	for i := range matrix1 {
+		if !slices.Equal(matrix1[i], matrix2[i]) {
 			return false
 		}
 	}
 	return true
 }
 
-func intSliceToString(nums []int) string {
-	if len(nums) == 0 {
-		return ""
-	}
-	ss := make([]string, 0, len(nums))
-	for _, num := range nums {
-		ss = append(ss, strconv.FormatInt(int64(num), 10))
-	}
-	return strings.Join(ss, "-")
-}
-
-func isStringSliceEqual(ss1, ss2 []string) bool {
-	if len(ss1) != len(ss2) {
+// isMatrixEqualWithoutOrder ignores row order but preserves element order within each row.
+func isMatrixEqualWithoutOrder[T cmp.Ordered](matrix1, matrix2 [][]T) bool {
+	if len(matrix1) != len(matrix2) {
 		return false
 	}
-	sort.Strings(ss1)
-	sort.Strings(ss2)
-	for i := 0; i < len(ss1); i++ {
-		if ss1[i] != ss2[i] {
+	sorted1 := slices.Clone(matrix1)
+	sorted2 := slices.Clone(matrix2)
+	compareRows := func(row1, row2 []T) int {
+		return slices.Compare(row1, row2)
+	}
+	slices.SortFunc(sorted1, compareRows)
+	slices.SortFunc(sorted2, compareRows)
+	for i := range sorted1 {
+		if !slices.Equal(sorted1[i], sorted2[i]) {
 			return false
 		}
 	}
 	return true
 }
 
-func isStringMatrixEqual(matrix1, matrix2 [][]string) bool {
+// isMatrixEqualDeepWithoutOrder ignores both row order and element order within each row.
+func isMatrixEqualDeepWithoutOrder[T cmp.Ordered](matrix1, matrix2 [][]T) bool {
 	if len(matrix1) != len(matrix2) {
 		return false
 	}
-	for i, m1 := range matrix1 {
-		if !isStringSliceEqual(m1, matrix2[i]) {
-			return false
+	normalize := func(matrix [][]T) [][]T {
+		rows := make([][]T, len(matrix))
+		for i, row := range matrix {
+			sortedRow := slices.Clone(row)
+			slices.Sort(sortedRow)
+			rows[i] = sortedRow
 		}
-	}
-	return true
-}
-
-// matrix1, matrix2中的slice不重复
-func isStringMatrixEqualWithoutOrder(matrix1, matrix2 [][]string) bool {
-	if len(matrix1) != len(matrix2) {
-		return false
-	}
-	m1, m2 := make(map[string]struct{}, len(matrix1)), make(map[string]struct{}, len(matrix2))
-	for i := 0; i < len(matrix1); i++ {
-		s1, s2 := matrix1[i], matrix2[i]
-		sort.SliceStable(s1, func(i, j int) bool {
-			return s1[i] < s1[j]
+		slices.SortFunc(rows, func(row1, row2 []T) int {
+			return slices.Compare(row1, row2)
 		})
-		sort.SliceStable(s2, func(i, j int) bool {
-			return s2[i] < s2[j]
-		})
-		m1[strings.Join(s1, "-")] = struct{}{}
-		m2[strings.Join(s2, "-")] = struct{}{}
+		return rows
 	}
-	for k := range m1 {
-		if _, ok := m2[k]; !ok {
+	normalized1 := normalize(matrix1)
+	normalized2 := normalize(matrix2)
+	for i := range normalized1 {
+		if !slices.Equal(normalized1[i], normalized2[i]) {
 			return false
 		}
 	}
