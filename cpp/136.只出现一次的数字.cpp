@@ -4,6 +4,10 @@
  * [136] 只出现一次的数字
  */
 
+#include <vector>
+
+using namespace std;
+
 // @lc code=start
 class Solution {
    public:
