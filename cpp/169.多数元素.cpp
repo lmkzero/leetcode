@@ -4,7 +4,6 @@
  * [169] 多数元素
  */
 
-#include <iostream>
 #include <unordered_map>
 #include <vector>
 
@@ -29,6 +28,23 @@ class Solution {
             }
         }
         return res;
+    }
+    int majorityElementNew(vector<int>& nums) {
+        int candidate = -1;
+        int count = 0;
+        for (int num : nums) {
+            if (count == 0) {
+                candidate = num;
+                count = 1;
+                continue;
+            }
+            if (num == candidate) {
+                ++count;
+            } else {
+                --count;
+            }
+        }
+        return candidate;
     }
 };
 // @lc code=end
