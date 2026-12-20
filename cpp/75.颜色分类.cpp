@@ -4,6 +4,10 @@
  * [75] 颜色分类
  */
 
+#include <vector>
+
+using namespace std;
+
 // @lc code=start
 class Solution {
    public:
