@@ -14,27 +14,20 @@
  * };
  */
 
-#include <stdlib.h>
 #include "define.h"
 
 class Solution {
    public:
     ListNode* reverseList(ListNode* head) {
-        if (head == NULL || head->next == NULL) {
-            return head;
+        ListNode dummy(0);
+        ListNode* cur = head;
+        while (cur != nullptr) {
+            ListNode* next = cur->next;
+            cur->next = dummy.next;
+            dummy.next = cur;
+            cur = next;
         }
-        ListNode* tail = NULL;
-        ListNode* p = head;
-        ListNode* q = p->next;
-        while (q != NULL) {
-            ListNode* old = q->next;
-            p->next = tail;
-            q->next = p;
-            tail = p;
-            p = q;
-            q = old;
-        }
-        return p;
+        return dummy.next;
     }
 };
 // @lc code=end
