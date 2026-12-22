@@ -4,7 +4,9 @@
  * [3] 无重复字符的最长子串
  */
 
-#include <unordered_set>
+#include <algorithm>
+#include <string>
+#include <unordered_map>
 
 using namespace std;
 
@@ -12,19 +14,16 @@ using namespace std;
 class Solution {
    public:
     int lengthOfLongestSubstring(string s) {
-        unordered_set<char> occ;
+        unordered_map<char, int> m;
         int n = s.size();
-        int rk = -1;
         int ans = 0;
-        for (int i = 0; i < n; i++) {
-            if (i != 0) {
-                occ.erase(s[i - 1]);
+        for (int l = 0, r = 0; r < n; r++) {
+            auto it = m.find(s[r]);
+            if (it != m.end() && it->second >= l) {
+                l = it->second + 1;
             }
-            while (rk + 1 < n && !occ.count(s[rk + 1])) {
-                occ.insert(s[rk + 1]);
-                rk++;
-            }
-            ans = max(ans, rk - i + 1);
+            ans = max(ans, r - l + 1);
+            m[s[r]] = r;
         }
         return ans;
     }
