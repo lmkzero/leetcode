@@ -14,18 +14,17 @@ func threeSum(nums []int) [][]int {
 			continue
 		}
 		third := n - 1
-		target := -1 * nums[first]
 		for second := first + 1; second < n; second++ {
 			if second > first+1 && nums[second] == nums[second-1] {
 				continue
 			}
-			for second < third && nums[second]+nums[third] > target {
+			for second < third && nums[first]+nums[second]+nums[third] > 0 {
 				third--
 			}
 			if second == third {
 				break
 			}
-			if nums[second]+nums[third] == target {
+			if nums[first]+nums[second]+nums[third] == 0 {
 				ans = append(ans, []int{nums[first], nums[second], nums[third]})
 			}
 		}

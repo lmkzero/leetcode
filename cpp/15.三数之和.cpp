@@ -4,7 +4,6 @@
  * [15] 三数之和
  */
 
-#include <stdlib.h>
 #include <algorithm>
 #include <vector>
 
@@ -14,43 +13,34 @@ using namespace std;
 class Solution {
    public:
     vector<vector<int>> threeSum(vector<int>& nums) {
-        vector<vector<int>> result;
-        if (nums.size() < 3) {
-            return result;
+        int n = nums.size();
+        if (n < 3) {
+            return {};
         }
         sort(nums.begin(), nums.end());
-
-        const int target = 0;
-        auto last = nums.end();
-        for (auto i = nums.begin(); i < last - 2; i++) {
-            auto j = i + 1;
-            if (i > nums.begin() && *i == *(i - 1)) {
+        vector<vector<int>> ans;
+        for (int first = 0; first < n; first++) {
+            if (first > 0 && nums[first] == nums[first - 1]) {
                 continue;
             }
-            auto k = last - 1;
-            while (j < k) {
-                if (*i + *j + *k < target) {
-                    j++;
-                    while (*j == *(j - 1) && j < k) {
-                        j++;
-                    }
-                } else if (*i + *j + *k > target) {
-                    k--;
-                    while (*k == *(k + 1) && j < k) {
-                        k--;
-                    }
-                } else {
-                    result.push_back({*i, *j, *k});
-                    j++;
-                    k--;
-                    while (*j == *(j - 1) && *k == *(k + 1) && j < k) {
-                        j++;
-                        k--;
-                    }
+            int third = n - 1;
+            for (int second = first + 1; second < n; second++) {
+                if (second > first + 1 && nums[second] == nums[second - 1]) {
+                    continue;
+                }
+                while (second < third &&
+                       nums[first] + nums[second] + nums[third] > 0) {
+                    third--;
+                }
+                if (second == third) {
+                    break;
+                }
+                if (nums[first] + nums[second] + nums[third] == 0) {
+                    ans.push_back({nums[first], nums[second], nums[third]});
                 }
             }
         }
-        return result;
+        return ans;
     }
 };
 // @lc code=end
