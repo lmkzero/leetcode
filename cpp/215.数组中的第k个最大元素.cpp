@@ -4,7 +4,6 @@
  * [215] 数组中的第K个最大元素
  */
 
-#include <stdlib.h>
 #include <queue>
 #include <vector>
 

@@ -6,19 +6,21 @@ import (
 )
 
 func findKthLargest(nums []int, k int) int {
-	hp := minHeap{}
+	hp := &minHeap{}
 	for _, num := range nums {
-		heap.Push(&hp, num)
+		heap.Push(hp, num)
 		if hp.Len() > k {
-			heap.Pop(&hp)
+			heap.Pop(hp)
 		}
 	}
 	return hp.IntSlice[0]
 }
 
-type minHeap struct{ sort.IntSlice }
+type minHeap struct {
+	sort.IntSlice
+}
 
-func (h minHeap) Less(i, j int) bool {
+func (h *minHeap) Less(i, j int) bool {
 	return h.IntSlice[i] < h.IntSlice[j]
 }
 
