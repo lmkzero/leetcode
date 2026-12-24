@@ -4,9 +4,8 @@
  * [5] 最长回文子串
  */
 
-#include <stdlib.h>
-#include <algorithm>
 #include <string>
+#include <vector>
 
 using namespace std;
 
@@ -14,26 +13,42 @@ using namespace std;
 class Solution {
    public:
     string longestPalindrome(string s) {
-        // https://www.jianshu.com/p/a7741619dd58
-        const int n = s.size();
-        if (n <= 1) {
+        int n = s.size();
+        if (n < 2) {
             return s;
         }
-        bool f[n][n];
-        fill_n(&f[0][0], n * n, false);
-        size_t max_len = 1;
-        size_t start = 0;
-        for (size_t i = 0; i < n; i++) {
-            f[i][i] = true;
-            for (size_t j = 0; j < i; j++) {
-                f[j][i] = (s[j] == s[i] && (i - j < 2 || f[j + 1][i - 1]));
-                if (f[j][i] && max_len < (i - j + 1)) {
-                    max_len = i - j + 1;
-                    start = j;
+        int maxLen = 1;
+        int begin = 0;
+        // 初始化：长度为1的子串都是回文串
+        vector<vector<bool>> dp(n, vector<bool>(n, false));
+        for (int i = 0; i < n; i++) {
+            dp[i][i] = true;
+        }
+        // 枚举子串长度len
+        for (int len = 2; len <= n; len++) {
+            // 枚举左边界left
+            for (int left = 0; left < n; left++) {
+                int right = left + len - 1;  // 右边界
+                if (right >= n) {
+                    break;
+                }
+                if (s[left] != s[right]) {
+                    dp[left][right] = false;
+                } else {
+                    if (right - left < 3) {
+                        dp[left][right] = true;
+                    } else {
+                        dp[left][right] = dp[left + 1][right - 1];
+                    }
+                }
+                // 记录最大长度
+                if (dp[left][right] && right - left + 1 > maxLen) {
+                    maxLen = right - left + 1;
+                    begin = left;
                 }
             }
         }
-        return s.substr(start, max_len);
+        return s.substr(begin, maxLen);
     }
 };
 // @lc code=end
