@@ -4,7 +4,6 @@
  * [102] 二叉树的层序遍历
  */
 
-#include <stdlib.h>
 #include <queue>
 #include <vector>
 #include "define.h"
