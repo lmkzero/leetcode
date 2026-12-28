@@ -4,7 +4,6 @@
  * [33] 搜索旋转排序数组
  */
 
-#include <stdlib.h>
 #include <vector>
 
 using namespace std;
