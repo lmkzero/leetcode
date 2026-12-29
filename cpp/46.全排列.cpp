@@ -38,7 +38,6 @@ class Solution {
         // 需要一个用于进行递归的函数,这个函数需要传递进行三个参数：used数组，res数组以及nums数组以及path数组
         dfs(nums, used, res, path);
         return res;
-        // 最后返回结果即可
     }
 };
 // @lc code=end
