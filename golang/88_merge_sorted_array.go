@@ -12,7 +12,7 @@ func mergeSortedArray(nums1 []int, m int, nums2 []int, n int) {
 			idx2--
 		}
 	}
-	if idx1 < 0 {
+	if idx2 >= 0 {
 		for ; tail >= 0; tail-- {
 			nums1[tail] = nums2[idx2]
 			idx2--
