@@ -1,4 +1,4 @@
-package main
+package golang
 
 func minCostClimbingStairs(cost []int) int {
 	n := len(cost)

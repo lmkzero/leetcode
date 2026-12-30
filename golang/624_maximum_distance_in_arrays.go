@@ -1,4 +1,4 @@
-package main
+package golang
 
 func maxDistance(arrays [][]int) int {
 	res := 0

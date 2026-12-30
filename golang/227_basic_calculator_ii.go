@@ -1,4 +1,4 @@
-package main
+package golang
 
 func calculate(s string) int {
 	sign := '+'

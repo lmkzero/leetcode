@@ -1,4 +1,4 @@
-package main
+package golang
 
 func maxProfitDP(prices []int) int {
 	n := len(prices)

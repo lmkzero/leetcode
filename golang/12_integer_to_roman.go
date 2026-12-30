@@ -1,4 +1,4 @@
-package main
+package golang
 
 var valueSymbols = []struct {
 	value  int

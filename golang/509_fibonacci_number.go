@@ -1,4 +1,4 @@
-package main
+package golang
 
 func fib(n int) int {
 	base0, base1 := 0, 1

@@ -1,4 +1,4 @@
-package main
+package golang
 
 func rotate(nums []int, k int) {
 	if len(nums) <= 1 {

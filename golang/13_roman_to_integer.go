@@ -1,4 +1,4 @@
-package main
+package golang
 
 var symbolValues = map[byte]int{
 	'I': 1,

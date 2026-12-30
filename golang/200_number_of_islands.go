@@ -1,4 +1,4 @@
-package main
+package golang
 
 func numIslands(grid [][]byte) int {
 	if len(grid) == 0 {

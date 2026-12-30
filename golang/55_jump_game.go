@@ -1,4 +1,4 @@
-package main
+package golang
 
 func canJump(nums []int) bool {
 	rightMost := 0

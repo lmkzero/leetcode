@@ -1,4 +1,4 @@
-package main
+package more
 
 import (
 	"encoding/json"

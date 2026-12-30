@@ -1,4 +1,4 @@
-package main
+package golang
 
 // 1 <= s.length <= 1000
 func longestPalindrome(s string) string {

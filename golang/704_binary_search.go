@@ -1,4 +1,4 @@
-package main
+package golang
 
 func binarySearch(nums []int, target int) int {
 	if len(nums) == 0 {

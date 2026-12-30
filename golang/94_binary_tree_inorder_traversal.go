@@ -1,4 +1,4 @@
-package main
+package golang
 
 func inorderTraversal(root *TreeNode) []int {
 	ans := []int{}

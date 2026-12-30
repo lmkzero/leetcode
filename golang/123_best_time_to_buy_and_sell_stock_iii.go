@@ -1,4 +1,4 @@
-package main
+package golang
 
 func maxProfitIII(prices []int) int {
 	maxK := 2

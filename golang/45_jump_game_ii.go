@@ -1,4 +1,4 @@
-package main
+package golang
 
 func jump(nums []int) int {
 	length := len(nums)

@@ -1,4 +1,4 @@
-package main
+package golang
 
 func generateParenthesis(n int) []string {
 	ans := []string{}

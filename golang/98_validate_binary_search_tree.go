@@ -1,4 +1,4 @@
-package main
+package golang
 
 func isValidBST(root *TreeNode) bool {
 	var (

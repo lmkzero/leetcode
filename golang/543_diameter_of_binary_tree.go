@@ -1,4 +1,4 @@
-package main
+package golang
 
 func diameterOfBinaryTree(root *TreeNode) int {
 	maxDiameter := 0

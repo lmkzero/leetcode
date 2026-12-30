@@ -1,4 +1,4 @@
-package main
+package more
 
 // quickSort 快速排序
 func quickSort(nums []int) {

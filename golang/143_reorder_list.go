@@ -1,4 +1,4 @@
-package main
+package golang
 
 /**
  * Definition for singly-linked list.

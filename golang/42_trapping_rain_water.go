@@ -1,4 +1,4 @@
-package main
+package golang
 
 func trap(height []int) int {
 	left, right := 0, len(height)-1

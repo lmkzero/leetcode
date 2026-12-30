@@ -1,4 +1,4 @@
-package main
+package golang
 
 func addStrings(num1 string, num2 string) string {
 	i, j := len(num1)-1, len(num2)-1

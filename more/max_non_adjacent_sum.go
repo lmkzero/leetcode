@@ -1,4 +1,4 @@
-package main
+package more
 
 // 取出不相邻的数的最大和
 // https://www.nowcoder.com/practice/a2be806a0e5747a088670f5dc62cfa1e

@@ -1,4 +1,4 @@
-package main
+package golang
 
 func maxArea(height []int) int {
 	if len(height) <= 1 {

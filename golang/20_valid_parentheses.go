@@ -1,4 +1,4 @@
-package main
+package golang
 
 var pairs = map[byte]byte{
 	')': '(',

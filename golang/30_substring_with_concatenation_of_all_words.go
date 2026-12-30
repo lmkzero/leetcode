@@ -1,4 +1,4 @@
-package main
+package golang
 
 func findSubstring(s string, words []string) []int {
 	ls, m, n := len(s), len(words), len(words[0])

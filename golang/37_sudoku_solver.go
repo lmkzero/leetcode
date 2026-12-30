@@ -1,4 +1,4 @@
-package main
+package golang
 
 func solveSudoku(board [][]byte) {
 	var line, column [9][9]bool

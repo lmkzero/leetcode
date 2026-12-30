@@ -1,4 +1,4 @@
-package main
+package golang
 
 func checkInclusion(s1 string, s2 string) bool {
 	need := make(map[byte]int, len(s1))

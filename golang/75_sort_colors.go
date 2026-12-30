@@ -1,4 +1,4 @@
-package main
+package golang
 
 /*
  * @lc app=leetcode.cn id=75 lang=golang

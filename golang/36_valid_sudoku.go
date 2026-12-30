@@ -1,4 +1,4 @@
-package main
+package golang
 
 func isValidSudoku(board [][]byte) bool {
 	var rows, columns [9][9]int

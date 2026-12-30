@@ -1,4 +1,4 @@
-package main
+package golang
 
 func strStr(haystack string, needle string) int {
 	if needle == "" {

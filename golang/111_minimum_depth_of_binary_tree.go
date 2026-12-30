@@ -1,4 +1,4 @@
-package main
+package golang
 
 func minDepth(root *TreeNode) int {
 	if root == nil {

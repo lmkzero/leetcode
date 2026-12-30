@@ -1,4 +1,4 @@
-package main
+package golang
 
 func setZeroes(matrix [][]int) {
 	m, n := len(matrix), len(matrix[0])

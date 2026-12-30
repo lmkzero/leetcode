@@ -1,4 +1,4 @@
-package main
+package golang
 
 func permute(nums []int) [][]int {
 	ans := [][]int{}

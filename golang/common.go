@@ -1,4 +1,4 @@
-package main
+package golang
 
 func abs(x int) int {
 	if x < 0 {

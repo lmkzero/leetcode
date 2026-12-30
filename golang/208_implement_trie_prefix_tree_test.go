@@ -1,9 +1,7 @@
-package main_test
+package golang
 
 import (
 	"testing"
-
-	main "github.com/lmkzero/LeetCode/golang"
 )
 
 func TestTrie_Insert(t *testing.T) {
@@ -16,7 +14,7 @@ func TestTrie_Insert(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			tr := main.TrieConstructor()
+			tr := TrieConstructor()
 			tr.Insert(tt.word)
 		})
 	}

@@ -1,4 +1,4 @@
-package main
+package golang
 
 func maxProfitWithFee(prices []int, fee int) int {
 	n := len(prices)

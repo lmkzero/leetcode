@@ -1,4 +1,4 @@
-package main
+package golang
 
 func reverseList(head *ListNode) *ListNode {
 	dummy := &ListNode{}

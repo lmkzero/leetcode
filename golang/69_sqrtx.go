@@ -1,4 +1,4 @@
-package main
+package golang
 
 func mySqrt(x int) int {
 	begin, end := 0, x

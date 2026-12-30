@@ -1,5 +1,5 @@
 // Package main 其他面试题目
-package main
+package more
 
 import "sync"
 

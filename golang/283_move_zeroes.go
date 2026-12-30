@@ -1,4 +1,4 @@
-package main
+package golang
 
 func moveZeroes(nums []int) {
 	if len(nums) <= 1 {

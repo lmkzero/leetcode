@@ -1,4 +1,4 @@
-package main
+package golang
 
 func searchInsert(nums []int, target int) int {
 	n := len(nums)

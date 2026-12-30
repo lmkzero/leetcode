@@ -1,4 +1,4 @@
-package main
+package golang
 
 type MyQueue struct {
 	stack1 []int

@@ -1,4 +1,4 @@
-package main
+package golang
 
 func isSymmetric(root *TreeNode) bool {
 	var dfs func(root1, root2 *TreeNode) bool

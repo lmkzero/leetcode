@@ -1,4 +1,4 @@
-package main
+package golang
 
 func kthSmallest(root *TreeNode, k int) int {
 	if root == nil {

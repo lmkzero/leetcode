@@ -1,4 +1,4 @@
-package main
+package golang
 
 func rotateImage(matrix [][]int) {
 	n := len(matrix)

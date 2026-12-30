@@ -1,4 +1,4 @@
-package main
+package golang
 
 func mergeSortedArray(nums1 []int, m int, nums2 []int, n int) {
 	idx1, idx2 := m-1, n-1

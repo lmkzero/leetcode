@@ -1,4 +1,4 @@
-package main
+package golang
 
 func isBalanced(root *TreeNode) bool {
 	var height func(*TreeNode) int

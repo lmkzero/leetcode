@@ -1,4 +1,4 @@
-package main
+package golang
 
 func getIntersectionNode(headA, headB *ListNode) *ListNode {
 	if headA == nil || headB == nil {

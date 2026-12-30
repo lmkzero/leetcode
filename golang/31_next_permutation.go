@@ -1,4 +1,4 @@
-package main
+package golang
 
 func nextPermutation(nums []int) {
 	n := len(nums)

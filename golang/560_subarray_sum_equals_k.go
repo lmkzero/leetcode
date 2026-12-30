@@ -1,4 +1,4 @@
-package main
+package golang
 
 func subarraySum(nums []int, k int) int {
 	cnt := map[int]int{0: 1}

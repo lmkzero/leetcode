@@ -1,4 +1,4 @@
-package main
+package golang
 
 func buildTree(preorder []int, inorder []int) *TreeNode {
 	d := make(map[int]int)

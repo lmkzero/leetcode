@@ -1,4 +1,4 @@
-package main
+package golang
 
 func minPathSum(grid [][]int) int {
 	row, col := len(grid), len(grid[0])

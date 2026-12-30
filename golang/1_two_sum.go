@@ -1,4 +1,4 @@
-package main
+package golang
 
 func twoSum(nums []int, target int) []int {
 	res := make([]int, 0, 2)

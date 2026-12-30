@@ -1,4 +1,4 @@
-package main
+package golang
 
 func removeElement(nums []int, val int) int {
 	left, right := 0, len(nums)

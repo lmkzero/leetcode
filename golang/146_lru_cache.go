@@ -1,4 +1,4 @@
-package main
+package golang
 
 type LRUCache struct {
 	size, capacity int

@@ -1,4 +1,4 @@
-package main
+package golang
 
 func majorityElement(nums []int) int {
 	counter, res := 0, 0

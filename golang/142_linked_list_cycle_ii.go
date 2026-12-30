@@ -1,4 +1,4 @@
-package main
+package golang
 
 func detectCycle(head *ListNode) *ListNode {
 	if head == nil {

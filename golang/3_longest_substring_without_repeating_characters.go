@@ -1,4 +1,4 @@
-package main
+package golang
 
 func lengthOfLongestSubstring(s string) int {
 	m := make(map[byte]int)

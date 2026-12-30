@@ -1,4 +1,4 @@
-package main
+package golang
 
 func findAnagrams(s string, p string) []int {
 	need := make(map[byte]int, len(p))

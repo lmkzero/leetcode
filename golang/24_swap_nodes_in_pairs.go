@@ -1,4 +1,4 @@
-package main
+package golang
 
 func swapPairs(head *ListNode) *ListNode {
 	dummy := &ListNode{0, head}

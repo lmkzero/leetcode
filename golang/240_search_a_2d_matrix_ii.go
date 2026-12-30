@@ -1,4 +1,4 @@
-package main
+package golang
 
 func searchMatrix(matrix [][]int, target int) bool {
 	m, n := len(matrix), len(matrix[0])

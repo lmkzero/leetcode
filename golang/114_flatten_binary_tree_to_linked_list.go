@@ -1,4 +1,4 @@
-package main
+package golang
 
 // flatten 将二叉树原地展开为单链表（LeetCode 114）。
 // 展开后的顺序与先序遍历（前序）一致，且所有节点的 Left 均为 nil。

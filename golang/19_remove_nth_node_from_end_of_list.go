@@ -1,4 +1,4 @@
-package main
+package golang
 
 func removeNthFromEnd(head *ListNode, n int) *ListNode {
 	dummy := &ListNode{0, head}

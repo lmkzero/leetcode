@@ -1,4 +1,4 @@
-package main
+package golang
 
 func maxAreaOfIsland(grid [][]int) int {
 	m, n := len(grid), len(grid[0])

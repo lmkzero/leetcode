@@ -1,4 +1,4 @@
-package main
+package golang
 
 func compareVersion(version1 string, version2 string) int {
 	m, n := len(version1), len(version2)

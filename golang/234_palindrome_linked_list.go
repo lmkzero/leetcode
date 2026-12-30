@@ -1,4 +1,4 @@
-package main
+package golang
 
 func isPalindromeLinkedList(head *ListNode) bool {
 	if head.Next == nil {

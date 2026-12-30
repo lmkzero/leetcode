@@ -1,4 +1,4 @@
-package main
+package golang
 
 func combine(n int, k int) [][]int {
 	res := [][]int{}

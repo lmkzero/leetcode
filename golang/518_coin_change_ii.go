@@ -1,4 +1,4 @@
-package main
+package golang
 
 func changeCoinII(amount int, coins []int) int {
 	n := len(coins)

@@ -1,4 +1,4 @@
-package main
+package golang
 
 func rightSideView(root *TreeNode) []int {
 	ans := []int{}

@@ -1,4 +1,4 @@
-package main
+package golang
 
 func middleNode(head *ListNode) *ListNode {
 	if head == nil {

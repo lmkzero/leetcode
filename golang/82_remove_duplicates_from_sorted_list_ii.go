@@ -1,4 +1,4 @@
-package main
+package golang
 
 func deleteDuplicates(head *ListNode) *ListNode {
 	if head == nil || head.Next == nil {

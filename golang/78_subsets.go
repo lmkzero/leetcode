@@ -1,4 +1,4 @@
-package main
+package golang
 
 func subsets(nums []int) [][]int {
 	res := [][]int{}

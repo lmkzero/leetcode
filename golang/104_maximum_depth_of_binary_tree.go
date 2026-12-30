@@ -1,4 +1,4 @@
-package main
+package golang
 
 func maxDepth(root *TreeNode) int {
 	if root == nil {

@@ -1,4 +1,4 @@
-package main
+package golang
 
 func openLock(deadends []string, target string) int {
 	deads := make(map[string]struct{}, len(deadends))

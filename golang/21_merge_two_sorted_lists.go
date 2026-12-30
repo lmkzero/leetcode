@@ -1,4 +1,4 @@
-package main
+package golang
 
 func mergeTwoLists(list1 *ListNode, list2 *ListNode) *ListNode {
 	dummy := &ListNode{Val: -1}

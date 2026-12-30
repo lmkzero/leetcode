@@ -1,4 +1,4 @@
-package main
+package golang
 
 func maxSubArray(nums []int) int {
 	ans, pre := nums[0], nums[0]

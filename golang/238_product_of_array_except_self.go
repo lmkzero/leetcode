@@ -1,4 +1,4 @@
-package main
+package golang
 
 func productExceptSelf(nums []int) []int {
 	length := len(nums)
