@@ -12,7 +12,7 @@ func zigzagLevelOrder(root *TreeNode) [][]int {
 	for len(queue) > 0 {
 		t := []int{}
 		n := len(queue)
-		for i := 0; i < n; i++ {
+		for i := range n {
 			node := queue[i]
 			t = append(t, node.Val)
 			if node.Left != nil {
