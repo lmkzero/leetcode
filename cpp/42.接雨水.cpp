@@ -4,6 +4,7 @@
  * [42] 接雨水
  */
 
+#include <algorithm>
 #include <vector>
 
 using namespace std;
@@ -25,6 +26,22 @@ class Solution {
                 ans += rightMax - height[right];
                 --right;
             }
+        }
+        return ans;
+    }
+
+    int trapNew(vector<int>& height) {
+        const int n = height.size();
+        vector<int> left(n), right(n);
+        left[0] = height[0];
+        right[n - 1] = height[n - 1];
+        int ans = 0;
+        for (int i = 1; i < n; ++i) {
+            left[i] = max(left[i - 1], height[i]);
+            right[n - i - 1] = max(right[n - i], height[n - i - 1]);
+        }
+        for (int i = 0; i < n; ++i) {
+            ans += min(left[i], right[i]) - height[i];
         }
         return ans;
     }
